@@ -1,15 +1,32 @@
+
+
 /* =========================================
-   VARIÁVEIS DE CORES E FONTES (PRETO & ROXO)
+   POMB7X AUTOMAÇÃO
+   IDENTIDADE VISUAL - AZUL, LARANJA E GRAFITE
    ========================================= */
+
 :root {
-    --bg-black: #000000;
-    --bg-card: #090312;
-    --purple-primary: #a855f7;
-    --purple-bright: #c084fc;
-    --purple-light: #e9d5ff;
-    --purple-dark: #581c87;
-    --purple-glow: rgba(168, 85, 247, 0.45);
-    --border-purple: rgba(168, 85, 247, 0.35);
+    --bg-black: #141d22;
+    --bg-card: #202c36;
+    --bg-header: #11191f;
+    --bg-secondary: #263744;
+
+    --blue-primary: #24649a;
+    --blue-bright: #4d9bd6;
+    --blue-light: #8dc8f2;
+    --blue-dark: #153d5c;
+
+    --orange-primary: #ff7900;
+    --orange-bright: #ffa640;
+    --orange-dark: #e65c00;
+
+    --text-primary: #e4ebf0;
+    --text-secondary: #a8bbcb;
+    --text-white: #ffffff;
+
+    --blue-glow: rgba(36, 100, 154, 0.35);
+    --orange-glow: rgba(255, 121, 0, 0.30);
+    --border-blue: rgba(77, 155, 214, 0.25);
 
     --font-display: 'Orbitron', sans-serif;
     --font-body: 'Inter', sans-serif;
@@ -18,6 +35,7 @@
 /* =========================================
    RESET E BASE
    ========================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -30,18 +48,46 @@ html {
 
 body {
     background-color: var(--bg-black);
-    color: var(--purple-light);
+    color: var(--text-primary);
     font-family: var(--font-body);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    /* Sutil grade tecnológica roxa no fundo preto */
-    background-image: 
-        radial-gradient(circle at 75% 45%, rgba(126, 34, 206, 0.14) 0%, transparent 55%),
-        linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 42px 42px, 42px 42px;
+
+    /* Grade tecnológica com iluminação azul */
+
+    background-image:
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(36, 100, 154, 0.18) 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(255, 121, 0, 0.05) 0%,
+            transparent 40%
+        ),
+        linear-gradient(
+            rgba(77, 155, 214, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(77, 155, 214, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        42px 42px,
+        42px 42px;
+}
+
+::selection {
+    background-color: var(--orange-primary);
+    color: var(--bg-black);
 }
 
 .container {
@@ -54,35 +100,39 @@ body {
 /* =========================================
    CABEÇALHO (HEADER)
    ========================================= */
-/* =========================================
-   CABEÇALHO (HEADER)
-   ========================================= */
+
 .header {
     width: 100%;
-    padding: 12px 0; /* Reduzido ligeiramente para acomodar a logo maior */
-    border-bottom: 1px solid var(--border-purple);
-    background-color: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(8px);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-blue);
+    background-color: rgba(17, 25, 31, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
     z-index: 100;
+
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.20);
 }
 
 .header-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
 }
 
 .logo-link {
     display: flex;
     align-items: center;
     text-decoration: none;
+    min-width: 0;
 }
 
 .logo-img {
-    height: 85px; /* Aumentado de 54px para 85px (pode ajustar entre 80px e 100px) */
+    height: 85px;
     width: auto;
+    max-width: 100%;
     object-fit: contain;
     transition: transform 0.25s ease;
 }
@@ -91,34 +141,77 @@ body {
     transform: scale(1.04);
 }
 
+.nav-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--orange-primary);
+}
+
 /* =========================================
-   BOTÕES WHATSAPP (GRANDES E FÁCEIS)
+   BOTÕES WHATSAPP
    ========================================= */
+
 .btn-whatsapp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
-    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #ff7900 0%,
+        #ff9b32 100%
+    );
+
+    color: #141d22;
     text-decoration: none;
-    font-weight: 700;
-    border: 1px solid var(--purple-bright);
+    font-weight: 800;
+
+    border: 1px solid var(--orange-bright);
     border-radius: 10px;
-    box-shadow: 0 0 20px var(--purple-glow);
+
+    box-shadow:
+        0 0 20px var(--orange-glow),
+        0 4px 12px rgba(0, 0, 0, 0.25);
+
     transition: all 0.25s ease;
     cursor: pointer;
 }
 
 .btn-whatsapp:hover {
-    background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
-    box-shadow: 0 0 30px rgba(192, 132, 252, 0.75);
+    background: linear-gradient(
+        135deg,
+        #ff8c1a 0%,
+        #ffb45c 100%
+    );
+
+    box-shadow:
+        0 0 30px rgba(255, 121, 0, 0.45),
+        0 6px 18px rgba(0, 0, 0, 0.30);
+
     transform: translateY(-2px);
+}
+
+.btn-whatsapp:active {
+    transform: translateY(0);
+}
+
+.btn-whatsapp:focus-visible,
+.logo-link:focus-visible,
+.nav-link:focus-visible {
+    outline: 3px solid var(--blue-bright);
+    outline-offset: 5px;
 }
 
 .btn-nav {
     padding: 12px 22px;
     font-size: 1rem;
+    flex-shrink: 0;
 }
 
 .btn-hero {
@@ -131,16 +224,19 @@ body {
 .icon-wpp {
     width: 22px;
     height: 22px;
+    flex-shrink: 0;
 }
 
 .icon-wpp-lg {
     width: 28px;
     height: 28px;
+    flex-shrink: 0;
 }
 
 /* =========================================
    SEÇÃO PRINCIPAL (HERO)
    ========================================= */
+
 .hero {
     flex: 1;
     display: flex;
@@ -155,7 +251,10 @@ body {
     gap: 48px;
 }
 
-/* Tagline acima do título */
+/* =========================================
+   TAGLINE ACIMA DO TÍTULO
+   ========================================= */
+
 .tagline {
     display: flex;
     align-items: center;
@@ -166,8 +265,10 @@ body {
 .tagline-line {
     width: 32px;
     height: 2px;
-    background-color: var(--purple-primary);
-    box-shadow: 0 0 8px var(--purple-primary);
+    background-color: var(--orange-primary);
+
+    box-shadow:
+        0 0 10px var(--orange-glow);
 }
 
 .tagline-text {
@@ -175,85 +276,148 @@ body {
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 2px;
-    color: var(--purple-bright);
+    color: var(--blue-bright);
 }
 
-/* Título Principal com a fonte do Logo */
+/* =========================================
+   TÍTULO PRINCIPAL
+   ========================================= */
+
 .hero-title {
     font-family: var(--font-display);
     font-size: clamp(2.2rem, 4.2vw, 3.6rem);
     font-weight: 900;
     line-height: 1.15;
-    color: var(--purple-light);
+    color: var(--text-primary);
     margin-bottom: 24px;
     text-transform: uppercase;
+
+    text-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .hero-title .highlight {
-    color: var(--purple-primary);
-    text-shadow: 0 0 22px var(--purple-glow);
+    color: var(--orange-primary);
+
+    text-shadow:
+        0 0 22px var(--orange-glow);
 }
+
+/* =========================================
+   DESCRIÇÃO PRINCIPAL
+   ========================================= */
 
 .hero-description {
     font-size: 1.15rem;
     line-height: 1.65;
-    color: var(--purple-bright);
+    color: var(--text-secondary);
     max-width: 560px;
     margin-bottom: 36px;
 }
 
 .hero-description strong {
-    color: var(--purple-light);
+    color: var(--text-primary);
+    font-weight: 700;
 }
 
 .cta-group {
     margin-bottom: 36px;
 }
 
-/* Itens abaixo do botão */
+/* =========================================
+   ITENS ABAIXO DO BOTÃO
+   ========================================= */
+
 .features-inline {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--purple-bright);
+    color: var(--blue-light);
+}
+
+.features-inline svg {
+    color: var(--orange-primary);
 }
 
 /* =========================================
    CARD VISUAL DA DIREITA
    ========================================= */
+
 .brand-card {
     background-color: var(--bg-card);
-    border: 1px solid var(--border-purple);
+    border: 1px solid var(--border-blue);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 0 40px rgba(126, 34, 206, 0.22);
+
+    box-shadow:
+        0 0 40px var(--blue-glow),
+        0 16px 40px rgba(0, 0, 0, 0.30);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
+.brand-card:hover {
+    border-color: rgba(77, 155, 214, 0.50);
+
+    box-shadow:
+        0 0 50px rgba(36, 100, 154, 0.40),
+        0 16px 40px rgba(0, 0, 0, 0.30);
+}
+
+/* =========================================
+   BARRA SUPERIOR DO CARD
+   ========================================= */
+
 .card-top-bar {
-    background-color: #120624;
+    background: linear-gradient(
+        90deg,
+        #202c36,
+        #263744
+    );
+
     padding: 12px 16px;
     display: flex;
     align-items: center;
     gap: 8px;
-    border-bottom: 1px solid var(--border-purple);
+
+    border-bottom: 1px solid var(--border-blue);
 }
 
 .dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: var(--purple-primary);
-    opacity: 0.7;
+    background-color: var(--blue-bright);
+    opacity: 0.9;
+}
+
+.dot:nth-child(1) {
+    background-color: var(--orange-primary);
+    box-shadow: 0 0 8px var(--orange-glow);
+}
+
+.dot:nth-child(2) {
+    background-color: var(--blue-bright);
+}
+
+.dot:nth-child(3) {
+    background-color: var(--blue-primary);
 }
 
 .card-bar-title {
     margin-left: 8px;
     font-size: 0.85rem;
-    color: var(--purple-bright);
+    color: var(--text-secondary);
     font-weight: 600;
 }
+
+/* =========================================
+   CORPO DO CARD E LOGOTIPO
+   ========================================= */
 
 .card-body {
     padding: 40px 24px;
@@ -261,40 +425,89 @@ body {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background-color: #000000;
+
+    background: radial-gradient(
+        ellipse at center,
+        #26333e 0%,
+        #141d22 100%
+    );
 }
 
 .card-logo-display {
+    display: block;
     width: 100%;
-    max-width: 340px;
+    max-width: 380px;
     height: auto;
+    object-fit: contain;
     margin-bottom: 20px;
+    border-radius: 8px;
 }
 
 .card-caption {
     font-size: 0.95rem;
-    color: var(--purple-bright);
+    line-height: 1.6;
+    color: var(--text-secondary);
     max-width: 300px;
 }
 
 /* =========================================
    RODAPÉ (FOOTER)
    ========================================= */
+
 .footer {
     padding: 20px 0;
     text-align: center;
-    border-top: 1px solid var(--border-purple);
+    border-top: 1px solid var(--border-blue);
     font-size: 0.9rem;
-    color: var(--purple-bright);
+    color: var(--text-secondary);
+    background-color: var(--bg-header);
+}
+
+.footer a {
+    color: var(--blue-bright);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer a:hover {
+    color: var(--orange-primary);
 }
 
 /* =========================================
-   RESPONSIVIDADE (CELULAR E TABLET)
+   BARRA DE ROLAGEM PERSONALIZADA
    ========================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--blue-dark);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blue-primary);
+}
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+   ========================================= */
+
 @media (max-width: 900px) {
+
+    .hero {
+        padding: 48px 0;
+    }
+
     .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
+        gap: 40px;
     }
 
     .tagline {
@@ -314,13 +527,118 @@ body {
         width: 100%;
         max-width: 380px;
     }
+
+    .brand-card {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+    }
 }
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+   ========================================= */
+
 @media (max-width: 480px) {
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .header {
+        padding: 10px 0;
+    }
+
+    .header-content {
+        gap: 10px;
+    }
+
     .logo-img {
-        height: 64px; /* Aumentado de 44px para 64px */
+        height: 64px;
+        max-width: 155px;
     }
 
     .nav-link {
         display: none;
     }
+
+    .btn-nav {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+        gap: 6px;
+    }
+
+    .icon-wpp {
+        width: 18px;
+        height: 18px;
+    }
+
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-title {
+        font-size: clamp(1.65rem, 7vw, 2.2rem);
+        line-height: 1.25;
+        margin-bottom: 20px;
+    }
+
+    .tagline-text {
+        font-size: 0.7rem;
+        letter-spacing: 1.2px;
+    }
+
+    .tagline-line {
+        width: 22px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        margin-bottom: 28px;
+    }
+
+    .btn-hero {
+        padding: 17px 16px;
+        font-size: 1rem;
+    }
+
+    .features-inline {
+        gap: 12px;
+        font-size: 0.85rem;
+    }
+
+    .card-body {
+        padding: 28px 16px;
+    }
+
+    .card-logo-display {
+        max-width: 100%;
+    }
+
+    .card-caption {
+        font-size: 0.85rem;
+    }
+
+    .footer {
+        font-size: 0.8rem;
+    }
 }
+
+/* =========================================
+   ACESSIBILIDADE - REDUÇÃO DE MOVIMENTO
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
